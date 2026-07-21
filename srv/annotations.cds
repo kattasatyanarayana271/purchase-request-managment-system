@@ -8,7 +8,7 @@ annotate PurchaseService.PurchaseRequests with @UI.LineItem : [
     { Value : currency, Label : 'Currency' },
     { Value : totalAmount, Label : 'Total Amount' },
     { Value : status, Label : 'Status' },
-    { Value : approver, Label : 'Approver' }
+    { Value : approver, Label : 'Approver' },
 ];
 
 annotate PurchaseService.PurchaseRequests with @UI.Facets : [
@@ -21,9 +21,13 @@ annotate PurchaseService.PurchaseRequests with @UI.Facets : [
         $Type  : 'UI.ReferenceFacet',
         Label  : 'Item Details',
         Target : 'items/@UI.LineItem#Items'
-    }
+    },
+    {
+    $Type  : 'UI.ReferenceFacet',
+    Label  : 'Audit Log',
+    Target : 'auditLog/@UI.Identification'
+    },
 ];
-
 annotate PurchaseService.PurchaseRequests with @UI.Identification : [
 
     { Value : purchaseRequestNumber, Label : 'PR No' },
@@ -69,6 +73,21 @@ annotate PurchaseService.PurchaseItems with @UI.LineItem #Items : [
      { Value : netAmount, Label : 'Net Amount' },
     { Value : grossAmount, Label : 'Gross Amount' }
 ];
+annotate PurchaseService.AuditLogs with @UI.Identification : [
+
+    { Value : createdBy, Label : 'Created By' },
+    { Value : createdAt, Label : 'Created At' },
+
+    { Value : modifiedBy, Label : 'Modified By' },
+    { Value : modifiedAt, Label : 'Modified At' },
+
+    { Value : approvedBy, Label : 'Approved By' },
+    { Value : approvedAt, Label : 'Approved At' },
+
+    { Value : rejectedBy, Label : 'Rejected By' },
+    { Value : rejectedAt, Label : 'Rejected At' }
+
+];
 
 annotate PurchaseService.PurchaseItems with @UI.Facets : [
     {
@@ -91,7 +110,7 @@ annotate PurchaseService.PurchaseItems with @UI.Identification : [
 annotate PurchaseService.PurchaseRequests with {
     purchaseRequestNumber @Common.FieldControl : #ReadOnly;
     totalAmount           @Common.FieldControl : #ReadOnly;
-    //approver              @Common.FieldControl : #ReadOnly;
+    approver              @Common.FieldControl : #ReadOnly;
 };
 
 annotate PurchaseService.PurchaseItems with {
@@ -100,10 +119,10 @@ annotate PurchaseService.PurchaseItems with {
     grossAmount @Common.FieldControl : #ReadOnly;
 
 };
-annotate PurchaseService.PurchaseRequests
-with @Capabilities.UpdateRestrictions : {
-    Updatable : editAllowed
-};
+// annotate PurchaseService.PurchaseRequests
+// with @Capabilities.UpdateRestrictions : {
+//     Updatable : editAllowed
+// };
 annotate PurchaseService.PurchaseRequests with @UI.SelectionFields : [
 
     department,
@@ -113,8 +132,14 @@ annotate PurchaseService.PurchaseRequests with @UI.SelectionFields : [
     requestDate
 
 ];
-// annotate PurchaseService.PurchaseRequests with @(
-//     Common.SideEffects : {
-//         TargetProperties : ['status']
-//     }
-// );
+
+
+
+annotate PurchaseService.PurchaseRequestAttachments with @(UI.LineItem: [
+    {Value: fileName},
+    {Value: mediaType},
+    {Value: fileSize}
+]);
+
+
+
